@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="studio-token" content="{{ token }}">
+  <title>Local AI Studio</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <script src="/static/studio.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="Local AI Studio"><span class="brand-name">Local AI<b>Studio</b></span></a>
+  <div class="nav-label">YOUR WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <a href="#overview" class="active" aria-current="page">Studio <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#home"></use></svg></a>
+    <a href="#services">Services</a><a href="#coach">Prompt Coach</a>
+    <a href="#comfy">ComfyUI <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></a><a href="#tools">Quick access</a>
+  </nav>
+  <div class="sidebar-foot"><span class="brand-claim">LOCAL · OFFLINE<br>PRIVATE.</span><small>Your machine. Your creative space.</small></div>
+</aside>
+<main id="overview">
+  <header class="studio-header">
+    <div><span class="eyebrow">PROMPT · WORKFLOW · COMFYUI</span><h1>Local AI Studio</h1><p>From idea to finished prompt, fully local.</p></div>
+    <div class="header-actions"><span id="mode-pill" class="local-pill review">LOCAL · MANUAL</span><button id="refresh" class="subtle" aria-label="Refresh status and workflows"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#refresh"></use></svg><span>Refresh</span></button></div>
+  </header>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <details class="mode-panel" id="system">
+    <summary><span>Local mode</span><strong id="mode-label">LOCAL · MANUAL</strong><span class="details-cue">Details</span></summary>
+    <div class="mode-body"><p id="mode-detail">Checking local configuration. You start services and jobs yourself.</p>
+    <ul id="mode-checks"></ul></div>
+  </details>
+  <section id="services" class="workspace-section">
+    <div class="section-title"><div><span class="step">01</span><h2>Your services</h2></div><span id="summary">Checking status …</span></div>
+    <div id="service-grid" class="service-grid"></div>
+  </section>
+  <section id="coach" class="workspace-section panel">
+    <div class="section-title"><div><span class="step">02</span><svg class="ui-icon section-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#prompt"></use></svg><h2>Prompt Coach</h2></div><span class="section-caption">Idea → clarity → prompt</span></div>
+    <div class="coach-intro"><p>Talk your idea through with the model. The conversation is kept until you choose “Start over”.</p><span id="coach-status" class="badge" role="status">Reading LLM configuration</span></div>
+    <div id="coach-conversation" aria-label="Conversation" hidden><h3>Your conversation</h3><div id="coach-messages"></div></div>
+    <p id="coach-storage-warning" class="inline-error" role="status" hidden></p>
+    <form id="coach-form">
+      <label for="coach-model-select">Select text model</label>
+      <select id="coach-model-select" aria-label="Select text model"></select>
+      <label for="coach-idea">Your message to the model</label>
+      <textarea id="coach-idea" rows="4" maxlength="4000" placeholder="Your subject, the look you want and what you will use it for …"></textarea>
+      <div class="input-footer"><small>Conversation stored locally in this browser · switching models keeps the context.</small><span id="coach-count">0 / 4000</span></div>
+      <div id="coach-error" class="inline-error" role="alert" hidden></div>
+      <div class="coach-actions"><button type="submit" id="coach-submit" disabled>Send to model <span aria-hidden="true">→</span></button><button type="button" id="coach-reset" class="text-button">Start over</button><small id="coach-model">Start Ollama separately · models are never started automatically.</small></div>
+    </form>
+    <div id="coach-final" class="coach-result">
+      <div class="result-heading"><label for="coach-final-prompt">Model response / your prompt · editable</label><button type="button" id="coach-copy" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#copy"></use></svg>Copy text</button></div>
+      <p id="coach-final-state" role="status">Your editable prompt · review it and paste it into ComfyUI yourself.</p>
+      <textarea id="coach-final-prompt" rows="5" aria-describedby="coach-final-state" placeholder="Write your prompt here or paste a draft …"></textarea>
+      <details id="coach-thinking" hidden><summary>Model reasoning</summary><pre id="coach-thinking-text"></pre></details>
+    </div>
+    <div class="coach-footnote"><span aria-hidden="true">↗</span> When the draft works for you, copy the image description and paste it into ComfyUI yourself.</div>
+  </section>
+  <section id="comfy" class="workspace-section panel">
+    <div class="section-title"><div><span class="step">03</span><h2>Your image workflow</h2></div><span class="section-caption">Your look. Your control.</span></div>
+    <div class="comfy-panel">
+      <div class="comfy-copy"><h3>Ready for your idea.</h3><p>Pick a look and open the prepared workflow in ComfyUI.</p><p class="hint">Paste your prompt there and start the render yourself.</p></div>
+      <div class="launch-card"><label for="workflow-select">Select workflow</label><select id="workflow-select" aria-label="Select workflow"></select>
+        <div class="workflow-overview"><p id="workflow-summary"></p><span id="workflow-ready" class="workflow-badges"></span></div>
+        <button id="open-workflow" class="primary">Open ComfyUI <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+        <small>Opens a new tab with your workflow. No automatic render.</small>
+        <details class="workflow-details"><summary>Workflow-Details</summary><p id="workflow-description"></p><span id="workflow-category"></span><div id="workflow-review" class="workflow-badges"></div></details>
+      </div>
+    </div>
+    <details id="workflows" class="workflow-library"><summary>Workflow library <span>All files in your workflow folder</span></summary><div id="workflow-list"></div><a class="guide" href="/guide/workflows" target="_blank" rel="noopener">Usage & notes ↗</a></details>
+  </section>
+  <section id="tools" class="workspace-section">
+    <div class="section-title"><div><span class="step">04</span><h2>Quick access</h2></div><span class="section-caption">Your files, one click away.</span></div>
+    <div class="tools-grid">
+      <button data-folder="outputs"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#image"></use></svg><strong>Outputs</strong><small>Your images</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+      <button data-folder="loras"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#layers"></use></svg><strong>LoRAs</strong><small>Your looks</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+      <button data-folder="models"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#cube"></use></svg><strong>Models</strong><small>Local models</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+      <button data-folder="workflows"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#workflow"></use></svg><strong>Workflows</strong><small>Templates & references</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+      <button data-folder="logs"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#logs"></use></svg><strong>Logs</strong><small>Studio logs</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+      <button data-folder="config"><svg class="ui-icon tile-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#settings"></use></svg><strong>Config</strong><small>Studio settings</small><svg class="ui-icon tile-open" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#open"></use></svg></button>
+    </div>
+  </section>
+  <footer><span id="checked">Checking status</span><div><button id="stop-all" class="text-button">Stop services</button><button id="stop-dashboard" class="text-button">Close studio</button><button id="shutdown-studio" class="text-button shutdown-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/static/branding/generated/ui-icons.svg#power"></use></svg>Stop everything</button></div></footer>
+</main>
+<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="dialog-actions"><button id="cancel">Cancel</button><button id="confirm-ok" class="primary">Continue</button></div></dialog>
+</body>
+</html>

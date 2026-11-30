@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "metadata": {
+    "example_text_to_image.json": {
+      "name": "Text to Image – Baseline",
+      "category": "IMAGE",
+      "version": "1.0",
+      "description": "Example entry. Put your own ComfyUI workflow with this file name into the workflows folder."
+    },
+    "example_image_edit.json": {
+      "name": "Image Edit",
+      "category": "EDIT",
+      "version": "1.0",
+      "description": "Example entry for an image edit workflow."
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "services": [
+    {
+      "id": "comfyui",
+      "enabled": true,
+      "name": "ComfyUI",
+      "description": "Image workflows · starts without rendering",
+      "kind": "comfy",
+      "port": 8188,
+      "health": "/system_stats",
+      "url": "http://127.0.0.1:8188",
+      "cwd": "{workspace}/apps/comfyui",
+      "command": [
+        "{workspace}/apps/comfyui/.venv/Scripts/python.exe",
+        "-u",
+        "{workspace}/apps/comfyui/main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8188",
+        "--output-directory",
+        "{outputs}",
+        "--disable-api-nodes"
+      ],
+      "env": {}
+    },
+    {
+      "id": "ollama",
+      "enabled": true,
+      "name": "Ollama",
+      "description": "Local text models · the model loads only when you send",
+      "kind": "ollama",
+      "port": 11434,
+      "health": "/api/version",
+      "url": null,
+      "cwd": "{localappdata}/Programs/Ollama",
+      "command": [
+        "{localappdata}/Programs/Ollama/ollama.exe",
+        "serve"
+      ],
+      "env": {
+        "OLLAMA_HOST": "127.0.0.1:11434",
+        "OLLAMA_NO_CLOUD": "true",
+        "OLLAMA_MODELS": "{workspace}/models/llm"
+      }
+    },
+    {
+      "id": "open_webui",
+      "enabled": false,
+      "name": "Local AI / Open WebUI",
+      "description": "Local chat UI · start Ollama separately",
+      "kind": "webui",
+      "port": 8080,
+      "health": "/health",
+      "url": "http://127.0.0.1:8080",
+      "cwd": "{workspace}/apps/open-webui",
+      "command": [
+        "{workspace}/apps/open-webui/.venv/Scripts/open-webui.exe",
+        "serve",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080"
+      ],
+      "env": {
+        "DATA_DIR": "{workspace}/apps/open-webui/data",
+        "OFFLINE_MODE": "true",
+        "CORS_ALLOW_ORIGIN": "http://127.0.0.1:8080;http://localhost:8080",
+        "ENABLE_OTEL": "false",
+        "RAG_EMBEDDING_MODEL_AUTO_UPDATE": "false",
+        "RAG_RERANKING_MODEL_AUTO_UPDATE": "false",
+        "WHISPER_MODEL_AUTO_UPDATE": "false",
+        "ENABLE_OPENAI_API": "false",
+        "ENABLE_OPENAI_API_PASSTHROUGH": "false",
+        "ENABLE_DIRECT_CONNECTIONS": "false",
+        "ENABLE_WEB_SEARCH": "false",
+        "ENABLE_CODE_EXECUTION": "false",
+        "ENABLE_CODE_INTERPRETER": "false",
+        "ENABLE_COMMUNITY_SHARING": "false",
+        "ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS": "false",
+        "ENABLE_VERSION_UPDATE_CHECK": "false",
+        "RAG_EMBEDDING_MODEL_TRUST_REMOTE_CODE": "false",
+        "RAG_RERANKING_MODEL_TRUST_REMOTE_CODE": "false",
+        "ENABLE_OLLAMA_API": "true",
+        "OLLAMA_BASE_URL": "http://127.0.0.1:11434",
+        "SAFE_MODE": "true"
+      }
+    },
+    {
+      "id": "triposg",
+      "enabled": false,
+      "name": "TripoSG",
+      "description": "Separate 3D ComfyUI · starts without inference",
+      "kind": "comfy",
+      "port": 8190,
+      "health": "/system_stats",
+      "url": "http://127.0.0.1:8190",
+      "cwd": "{workspace}/apps/comfy3d-tripo",
+      "command": [
+        "{workspace}/apps/comfy3d-tripo/.venv/Scripts/python.exe",
+        "-u",
+        "{workspace}/apps/comfy3d-tripo/main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8190",
+        "--output-directory",
+        "{outputs}",
+        "--disable-api-nodes"
+      ],
+      "env": {}
+    }
+  ]
+}

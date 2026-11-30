@@ -1,0 +1,6 @@
+{
+  "outputs": "{workspace}/outputs",
+  "image_models": "{workspace}/models/image",
+  "workflows": "{workspace}/workflows",
+  "logs": "{workspace}/logs/studio"
+}
